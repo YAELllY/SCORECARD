@@ -1,0 +1,145 @@
+.security-animation-container {
+  position: relative;
+  width: 400px;
+  height: 380px;    /*mas arriba y abajo de la animacion*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+.security-animation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.security-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 20; /* Mayor z-index para que esté encima de los círculos */
+  left: 40%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.shield-icon {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.security-text {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #5bc0be;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.security-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-circle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #5bc0be;
+  border-radius: 50%;
+  opacity: 0;
+  left: 40%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.05);
+  animation: pulseFromCenter 6s infinite ease-out;
+}
+
+.pulse-circle:nth-child(2) {
+  animation-delay: 2s;
+  width: 30px;
+  height: 30px;
+}
+
+.pulse-circle:nth-child(3) {
+  animation-delay: 4s;
+  width: 40px;
+  height: 40px;
+}
+
+@keyframes pulseFromCenter {
+  0% {
+    transform: translate(-50%, -50%) scale(0.05);
+    opacity: 0.8;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(8);
+    opacity: 0;
+  }
+}
+
+.security-stats {
+  position: absolute;
+  bottom: 5px;
+  left: 40%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  width: auto;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #5bc0be;
+  margin-bottom: 2px;
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .security-animation-container {
+    width: 300px;
+    height: 120px;
+  }
+
+  .shield-icon {
+    font-size: 1.2rem;
+  }
+
+  .security-text {
+    font-size: 0.8rem;
+  }
+
+  .stat-value {
+    font-size: 0.7rem;
+  }
+
+  .stat-label {
+    font-size: 0.5rem;
+  }
+}
